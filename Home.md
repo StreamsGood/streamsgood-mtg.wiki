@@ -1,40 +1,59 @@
-## Configuration Files
+streamsgood-mtg is a collection of NodeCG bundles for streaming Magic the Gathering. 
 
-Configuration is managed through json text file in the folder `nodecg/cfg`.
+It's relatively specific to my needs, but with luck will serve as a starting point for others.
 
-### nodecg-twitch-chat
+# Required Installations
 
-Create a file named `nodecg-twitch-chat.json`. 
+1. Install NodeJS using the installers are [nodejs.org](https://nodejs.org/en/)
+2. Install NodeCG by either downloading the repository or cloning it with git.
 
-Insert the following into the file, replacing `streamsgood` with whichever twitch channel's chat you'd like to display.
+Using a terminal or command shell, execute the following to install NodeCG's dependencies.
 
-```json
-{
-    "username": "streamsgood"
-}
+```sh
+# If using git
+git clone https://github.com/nodecg/nodecg.git
+
+cd nodecg
+npm install --production
 ```
 
-### simple-obs
+3. Download or Clone the streamsgood-mtg bundles into the `/bundles` directory of NodeCG.
 
-Simple OBS displays a list of scenes for ease of switching.
+Using a terminal or command shell, execute the following to install the bundle dependencies. Bower is a requirement for the time being, so that will need to be installed globally as a pre-requisite. 
 
-It requires the use of the `obs-websocket` plugin for OBS, which can be found at [github.com/Palakis/obs-websocket](https://github.com/Palakis/obs-websocket/releases)
+```sh
+# If using git
+git clone --recurse-submodules https://github.com/StreamsGood/streamsgood-mtg ./bundles
 
-Once installed, open the plugin configuration. Ensure that the server Enabled box is checked, note the active Port that it is running on, and set a Password if desired.
+# Install bower as a global package.
+npm install -g bower
 
-![obs-websocket settings location](https://i.imgur.com/s2wS8Eq.png)
-
-![obs-websocket settings panel configuration](https://i.imgur.com/ZiaICFc.png)
-
-As above, create a configuration file in `nodecg/cfg` named `simple-obs.json`.
-
-Insert the following, using the port noted from the obs-websocket configuration panel and any password you may have provided. If you'd like to try and make use of a Replay browser, you can specify the Scene and Video Source name. I've been experimenting with Game Capture of a VLC window instead though and that seems like it will be a better option going forward.
-
-```json
-{
-	"address": "localhost:4443",
-	"password": "my secret password",
-	"vodSceneName": "Rerun",
-	"vodSourceName": "VOD"
-}
+cd ./bundles
+node install_all.js
 ```
+
+The install script will traverse each of the submodules and install their npm and bower dependencies.
+
+4. Verify that NodeCG spins up.
+
+```sh
+# Navigate to the root NodeCG directory.
+cd nodecg
+
+# Execute the server startup script.
+node index.js
+```
+
+The terminal will likely output some configuration errors and fail to connect to OBS, which we can resolve later, but should start up and indicate a URL on which it has done so.
+
+```
+PS C:\git\nodecg> node .\index.js
+[nodecg] No config found, using defaults.
+info: [nodecg/lib/server] Starting NodeCG 1.5.0 (Running on Node.js v11.14.0)
+info: [nodecg/lib/server/extensions] Mounted nodecg-countdown extension
+info: [nodecg/lib/server/extensions] Mounted simple-obs extension
+info: [nodecg/lib/server/extensions] Mounted streamsgood extension
+info: [nodecg/lib/server] NodeCG running on http://localhost:9090
+```
+
+5. Navigate to the localhost url + port indicated in the terminal and verify that the page loads.
